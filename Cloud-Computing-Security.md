@@ -28,13 +28,15 @@ Amazon也支持虚拟私有云（Virtual Private Cloud，用VPN）。
 
 Linux运行级别（runlevel）通常会设在3（见 /etc/inittab 文件），不用改，但应该保证SELinux（Security Enabled Linux）是Enabled（用getenforce查看），通常我们在安装软件时会把SELinux暂时关掉（setenforce Permissive），安装完毕后一定改回来（setenforce Enabled）。
 
+对文件系统（文件和目录）同样要设好相应的owner/group/access mode。
+
 ### 存储
 
 存储属信息安全，对敏感数据最好加密。以AWS S3为例，他们可以提供服务器端的加密，可以直接用Server Side Encryption（SSE），也可以自己提供密钥Server Side Encryption with Customer-Provided Keys（SSE-C）。或者自己选用任何一种加密手段在客户端加密，然后再存储到S3上。用户的登录用ACCESS_KEY和SECRET_KEY，相当于用户名和密码，要妥善保管，这两项会放在用户的 .s3cfg 隐藏文件中。用web协议去访问S3数据时AWS也只允许用HTTPS，这个很好。另外可以设置用户级别（Access Control Lists， ACLs），并分发不同的ACCESS_KEY和SECRET_KEY。
 
 ## 平台层面（数据库、中间件等等）
 
-从这个层面就开始比较广，因产品而异，不过还是侧重通信和用户管理这几方面。信道要保证安全，最好SSL/TLS，流行的web服务器和数据库都有相应的配置，当然还有认证（certificates）的配置。现在流行的语言和框架都有对安全的支持，我可以放在下面和应用软件一起讨论。
+从这个层面就开始比较广，因产品而异，不过还是侧重通信和用户管理这几方面。信道要保证安全，最好SSL/TLS，流行的web服务器和数据库都有相应的配置，当然还有认证（certificates）的配置。
 
 ## 应用软件层面
 
