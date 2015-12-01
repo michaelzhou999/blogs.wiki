@@ -14,7 +14,7 @@
 
 Amazon也支持虚拟私有云（Virtual Private Cloud，用VPN）。
 
-终端用户作为使用者恐怕没办法控制交换机这层，通常是服务商实现的技术细节，大多数用VLAN把多租户的network traffic分开。
+终端用户作为使用者恐怕没办法控制交换机这层（指Access switch，Top of rack switch和Aggregation switch这一趟从主机到外界这一系列交换机，甚至包括物理主机的Virtual switch），通常是服务商实现的技术细节，大多数用VLAN把多租户的网络信息流分开。
 
 接下来是虚拟机的防火墙，在Windows和Linux上都有。以Linux为例，虽然每个distro叫法不同（Ubuntu叫Netfilter、CentOS/RedHat 6之前的版本，还有Debian叫iptables，CentOS/RedHat 7叫firewalld），但功能一样都是做packet filtering。应该做如上类似的配置。
 
