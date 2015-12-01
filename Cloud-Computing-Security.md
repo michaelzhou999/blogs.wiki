@@ -40,7 +40,7 @@ Linux运行级别（runlevel）通常会设在3（见 /etc/inittab 文件），�
 
 ## 应用软件层面
 
-作为开发者这个层面应该遵守通用的安全准则，比如使用最小权限（Least privilege）、永远不要相信用户输入（Never trust user input）、Fail gracefully等等。Web apps就要对对Cross-Site Scriptin（XSS）、Cross-Site Request Forgery（CSRF）、Session Hijacking、各种植入（SQL Injection，CSS Injection，Javascript Injection，Header Injection）。
+作为开发者这个层面应该遵守通用的安全准则，比如使用最小权限（Least privilege）、永远不要相信用户输入（Never trust user input）、Fail gracefully等等。Web apps就要对付Cross-Site Scriptin（XSS）、Cross-Site Request Forgery（CSRF）、Session Hijacking、各种植入（SQL Injection，CSS Injection，Javascript Injection，Header Injection）。
 
 这层跟服务商没多大关系，是我们开发者要面对的挑战。
 
