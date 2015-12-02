@@ -27,7 +27,7 @@ The values above (10, 20, and 30) are the priorities of mail exchangers and lowe
 
 The following changes had to be made.
 
-### CNAME (Canonical Name)
+### CNAME (Canonical Name) Records
 
 Removed `mail` from CNAME, keeping `www` only, pointing to naked domain name `myexample.com`.
 
