@@ -1,6 +1,8 @@
 # Migrating Web Service to a Different Host
 
-Recently I had to migrate a client's web service to another host on AWS. Our goal was to move `wwww` only while keeping everything else, including `mail`, intact. We want to leave domain name service at the current service provider as well. For illustration purpose, I'll use `myexample.com` as the domain name, `1.2.3.4` as the current/old IP address, and `6.7.8.9` for the new host on AWS.
+Recently I had to migrate a client's web service to another host on AWS. Our goal was to move `wwww` only while keeping everything else intact, including `mail`. More importantly, We want to leave domain name service at the current service provider as well.
+
+For illustration purpose, I'll use `myexample.com` as the domain name, `1.2.3.4` as the current/old IP address, and `6.7.8.9` for the new host on AWS.
 
 ## Before Migration
 
@@ -42,3 +44,40 @@ Removed `mail` from CNAME, keeping `www` only, pointing to naked domain name `my
 ### MX Records
 
 It is important to NOT change any MX record values if we don't want to switch mail service.
+
+## Validation
+
+It should be noted that it could take up to 24 hours for the changes to propagate to DNS servers all around the world thanks to the caching mechanism in DNS protocol.
+
+### Flush DNS entries
+
+On PC
+
+    ipconfig /flushdns
+
+On Linux, depending upon flavors
+
+    sudo /etc/init.d/dnsmasq restart
+
+or
+
+    sudo service dnsmasq restart
+
+### Flush caching BIND server DNS Cache
+
+Linux only
+
+    sudo /etc/init.d/named restart
+
+or 
+
+    sudo rndc restart
+
+### Validate DNS Entries
+
+    dig myexample.com
+
+or 
+
+    dig myexample.com NS
+    dig myexample.com MX
