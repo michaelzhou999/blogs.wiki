@@ -1,6 +1,6 @@
 # Migrating Web Service to a Different Host
 
-Recently I had to migrate a client's web service to another host on AWS. Our goal was to move `wwww` only while keeping everything else intact, including `mail`. More importantly, We want to leave domain name service at the current service provider as well.
+Recently I had to migrate a client's web service to a new host on AWS. Our goal was to move `wwww` service only while keeping everything else intact, including `mail`. More importantly, We want to leave domain name service at the current service provider as well.
 
 For illustration purpose, I'll use `myexample.com` as the domain name, `1.2.3.4` as the current/old IP address, and `6.7.8.9` for the new host on AWS.
 
@@ -8,16 +8,22 @@ For illustration purpose, I'll use `myexample.com` as the domain name, `1.2.3.4`
 
 This is the relevant part of the zone file before migration.
 
-### CNAME (Canonical Name) Records
-
-    www  --> myexample.com
-    mail --> myexample.com
-
 ### A Records
 
     @ --> 1.2.3.4
 
-### MX Records
+where `@` is the root, or the zone name itself, in this case `myexample.com`.
+
+### CNAME (Canonical Name) Records
+
+The following aliases are defined, both pointing to the naked domain `myexample.com`.  
+
+    www  --> myexample.com
+    mail --> myexample.com
+
+The `www` one allows anyone to type either `www.myexample.com` or `myexample.com` to access the client's web home page.
+
+### MX Records (Mail Exchanger)
 
     @ 10 --> mx.spamexperts.com
     @ 20 --> fallbackmx.spamexperts.com
@@ -27,7 +33,7 @@ The values above (10, 20, and 30) are the priorities of mail exchangers and lowe
 
 ## After Migration
 
-The following changes had to be made.
+We made the following changes.
 
 ### CNAME (Canonical Name) Records
 
@@ -49,7 +55,7 @@ It is important to NOT change any MX record values if we don't want to switch ma
 
 It should be noted that it could take up to 24 hours for the changes to propagate to DNS servers all around the world thanks to the caching mechanism in DNS protocol.
 
-### Flush DNS entries
+### Flush DNS Entries
 
 On PC
 
@@ -63,7 +69,7 @@ or
 
     sudo service dnsmasq restart
 
-### Flush caching BIND server DNS Cache
+### Flush Caching BIND Server DNS Cache
 
 Linux only
 
@@ -81,3 +87,10 @@ or
 
     dig myexample.com NS
     dig myexample.com MX
+
+We can also get the authoritative answers by querying the name server on my host.
+
+    dig @ns.myhost.com myexample.com
+    dig @ns.myhost.com myexample.com MX
+
+Once we verify those values from authoritative name servers, we can rest assured and wait for a couple of hours to allow DNS propagation.
