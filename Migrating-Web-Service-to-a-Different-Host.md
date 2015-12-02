@@ -51,6 +51,8 @@ Removed `mail` from CNAME, keeping `www` only, pointing to naked domain name `my
 
 It is important to NOT change any MX record values if we don't want to switch mail service.
 
+During migration, we intentionally set the TTL (Time to Live) for those changed entries to 60 (seconds) hoping for quicker cache refresh.  Once we are done, we change them back to their normal value 14400 (seconds), i.e., 4 hours.
+
 ## Validation
 
 It should be noted that it could take up to 24 hours for the changes to propagate to DNS servers all around the world thanks to the caching mechanism in DNS protocol.
